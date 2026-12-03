@@ -20,6 +20,8 @@
   // What every member shares, whatever their days; and the shortest membership we offer.
   const SHARED = Object.freeze(['Meeting rooms', 'Three phone booths', 'The kitchen', 'The community and its programme of events']);
   const MIN_MONTHS = 3;
+  // Medulla's public programme runs in one fixed evening slot; it is priced like hiring the space for it.
+  const PROGRAMME = Object.freeze({ time: '18:00 to 21:30', hours: 3.5 });
 
   const isAmount = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
 
@@ -113,5 +115,5 @@
     return validatePricing(JSON.parse(new TextDecoder().decode(plain)));
   }
 
-  return { PAYERS, DAYS, MEMBER, validatePricing, membershipQuote, eventQuote, euro, encryptPricing, decryptPricing };
+  return { PAYERS, DAYS, MEMBER, PROGRAMME, validatePricing, membershipQuote, eventQuote, euro, encryptPricing, decryptPricing };
 });

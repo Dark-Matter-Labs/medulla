@@ -62,6 +62,13 @@ test('event: members on up to 2 days get one event a quarter, non-members none',
   assert.equal(guest.includedPer, null);
 });
 
+test('public programme: priced as the space for its fixed 3.5-hour evening', () => {
+  assert.equal(core.PROGRAMME.hours, 3.5);
+  const q = core.eventQuote({ room: 'big', member: 'no', duration: { kind: 'hours', hours: core.PROGRAMME.hours } }, pricing());
+  assert.equal(q.billedHours, 3.5);
+  assert.equal(q.total, 52.5);
+});
+
 test('euro shows cents only when needed', () => {
   assert.equal(core.euro(490), '€490');
   assert.equal(core.euro(1200), '€1,200');

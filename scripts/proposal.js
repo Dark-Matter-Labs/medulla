@@ -347,16 +347,20 @@
       if (a.date) p.rows.push(['Preferred date', dayName(a.date)]);
       if (!a.slot) return missing('Your proposal appears here as you answer.');
       p.plan = `Ground floor: the shaded area is the event space, ${pricing.events.rooms[0].area}\u00a0m².`;
-      if (a.slot === 'programme') {
-        p.rows.push(['Format', 'Part of Medulla’s public programme, 18:00 to 21:30']);
+      const programme = a.slot === 'programme';
+      if (programme) {
+        p.rows.push(['Format', `Part of Medulla’s public programme, ${core.PROGRAMME.time}`]);
         p.notes.push('Your event becomes part of Medulla’s public programme: we plan it with you, list it on our Luma page and co-host the evening. We’ll agree the details when we talk.');
-        return p;
       }
-      const duration = a.length === 'day' ? { kind: 'day' } : a.length === 'hours' ? { kind: 'hours', hours: a.hours } : null;
-      const q = a.room && duration ? core.eventQuote({ room: a.room, member: a.member, duration }, pricing) : null;
+      const duration = programme ? { kind: 'hours', hours: core.PROGRAMME.hours }
+        : a.length === 'day' ? { kind: 'day' } : a.length === 'hours' ? { kind: 'hours', hours: a.hours } : null;
+      const room = programme ? pricing.events.rooms[0].id : a.room; // the programme uses the whole event space
+      const q = room && duration ? core.eventQuote({ room, member: a.member, duration }, pricing) : null;
       if (!q) return missing('Choose how long you need the space to see the contribution.');
-      p.rows.push(['Space', `${q.room.name}, ${q.room.area} m²`],
-        ['Time', q.dayRate ? 'Full day' : `${q.billedHours} hours${q.billedHours > a.hours ? ` (${q.room.minHours}-hour minimum)` : ''}`]);
+      if (!programme) {
+        p.rows.push(['Space', `${q.room.name}, ${q.room.area} m²`],
+          ['Time', q.dayRate ? 'Full day' : `${q.billedHours} hours${q.billedHours > a.hours ? ` (${q.room.minHours}-hour minimum)` : ''}`]);
+      }
       // Members have one event included (a month on 3+ days, a quarter on up to 2 days): lead with that, then the half price for any further event.
       p.price = q.includedEvent
         ? { label: 'Contribution for the space', amount: 'Included in your membership',

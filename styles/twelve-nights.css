@@ -112,6 +112,10 @@ button {
   color: #fff;
   text-decoration: none;
 }
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 .btn.a {
   background: var(--amber);
   color: #000;
@@ -579,4 +583,7 @@ fieldset {
 }
 .end a {
   color: #fff;
+}
+.note a {
+  color: inherit;
 }

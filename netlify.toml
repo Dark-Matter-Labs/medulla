@@ -11,7 +11,7 @@
   publish = "_site"
   command = """
     rm -rf _site && mkdir _site \
-    && cp -R *.html styles scripts assets _site/ \
+    && cp -R *.html 2026 styles scripts assets _site/ \
     && find _site -name '.DS_Store' -delete \
     && echo '*' > _site/.gitignore
   """

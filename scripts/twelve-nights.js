@@ -241,6 +241,35 @@
     }
   }
 
+  async function send(button) {
+    const msg = $('msg');
+    if (!S.wish.trim()) {
+      msg.textContent = 'Write the wish on your last slip first.';
+      $('wish').focus();
+      return;
+    }
+    const name = S.name.trim();
+    const body = new URLSearchParams({
+      'form-name': 'twelve-nights',
+      'bot-field': document.forms['twelve-nights'].elements['bot-field'].value,
+      subject: 'Twelve nights card' + (name ? ' from ' + name : ''),
+      Name: name || '—',
+      Card: text(),
+    });
+    button.disabled = true;
+    msg.textContent = 'Sending…';
+    try {
+      const response = await fetch('/', { method: 'POST', body });
+      if (!response.ok) throw new Error('Netlify Forms responded ' + response.status);
+      msg.textContent = 'Sent. Thank you for sharing your promise.';
+    } catch (error) {
+      console.error('Twelve nights card failed:', error);
+      msg.textContent = 'We couldn’t send your card. Please use the email link below instead.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   document.addEventListener('input', (e) => {
     const el = e.target;
     if (el.id === 'wish') S.wish = el.value;
@@ -258,6 +287,7 @@
     const b = e.target.closest('[data-act]');
     if (!b) return;
     if (b.dataset.act === 'copy') copyText(text(), $('msg'), $('fbz'), 'Copied. Paste it wherever you like.');
+    if (b.dataset.act === 'send') send(b);
     if (b.dataset.act === 'copyq')
       copyText(
         'Twelve nights for Medulla · questions\n\n' +

@@ -194,15 +194,24 @@
             </div>
             <div class="share">
               <button class="btn" data-act="copy">Copy my card</button>
-              <a class="btn a" id="mail" href="#">Send it to Medulla</a>
+              <button class="btn a" data-act="send">Send it to Medulla</button>
               <span class="msg" id="msg" role="status"></span>
               <div id="fbz" style="width: 100%"></div>
             </div>
-            <p class="note">Or email it to hello@medulla.city, or bring your slip to Medulla. What you type stays in this browser until you copy or send it.</p>
+            <p class="note">
+              Or <a id="mail" href="mailto:hello@medulla.city">email it to hello@medulla.city</a>, or bring your slip to Medulla. What you type stays in this browser until
+              you copy or send it. Sending shares your card with the Medulla team (<a href="/datenschutz">Datenschutz</a>).
+            </p>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Cards sent to us (Netlify Forms). Netlify drops any field not declared here;
+         "subject" becomes the subject line of the notification email. -->
+    <form name="twelve-nights" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="subject" /><input name="Name" /><textarea name="Card"></textarea>
+    </form>
 
     <footer class="end">
       <div class="w">

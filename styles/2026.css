@@ -498,9 +498,8 @@ h1 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 22px 64px;
 }
-.two .dots {
-  margin-top: 0;
-  grid-template-columns: 1fr;
+.dots + .note {
+  margin-top: 28px;
 }
 .dots li {
   padding-left: 36px;
@@ -863,45 +862,6 @@ h1 {
 .rline + .note {
   margin-top: 32px;
 }
-.two {
-  display: grid;
-  gap: 0 clamp(48px, 7vw, 110px);
-}
-@media (min-width: 900px) {
-  .two {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.two .t + .t {
-  margin-top: 18px;
-}
-.two .note {
-  margin-top: 28px;
-}
-.apps {
-  margin-top: 30px;
-}
-.apps li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 18px;
-  align-items: center;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-.apps .d {
-  grid-column: 1/-1;
-  font-size: 15px;
-  color: var(--soft);
-}
-.apps strong {
-  display: block;
-  font: 400 25px/1.15 var(--serif);
-}
-.apps .t span {
-  font-size: 16px;
-  color: var(--soft);
-}
 @media (max-width: 700px) {
   .month:nth-child(even) > :is(.mk, h3, .t),
   .jend {
@@ -1168,167 +1128,6 @@ h1 {
     width: 100%;
     margin: 0;
   }
-}
-/* nights */
-#nights .n {
-  margin-bottom: 26px;
-}
-.ritual {
-  display: grid;
-  gap: 48px 56px;
-  counter-reset: r;
-}
-@media (min-width: 900px) {
-  .ritual {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.ritual h3 {
-  margin: 10px 0 14px;
-}
-.ritual li > p:last-child {
-  color: var(--soft);
-}
-.qh {
-  margin-top: calc(var(--gap) * 1.3);
-}
-.ng {
-  margin-top: clamp(56px, 8vh, 96px);
-}
-.ng aside {
-  text-align: center;
-}
-.moon {
-  position: relative;
-  width: min(300px, 64vw);
-  aspect-ratio: 1;
-  margin-inline: auto;
-  border-radius: 50%;
-  overflow: hidden;
-  transform: rotate(-24deg);
-}
-.moon i {
-  position: absolute;
-  inset: -6%;
-  border-radius: 50%;
-  background: #0b0b0b;
-  filter: blur(14px);
-  translate: 104% 0;
-  opacity: 0.97;
-}
-#ncap {
-  margin-top: 26px;
-  color: var(--soft);
-}
-.q12 {
-  display: grid;
-  gap: clamp(72px, 14vh, 140px);
-}
-.q12 h3 {
-  margin: 10px 0 14px;
-  font-size: clamp(24px, 2vw, 30px);
-  color: var(--amb);
-}
-.qq {
-  font: 400 clamp(30px, 3.2vw, 48px)/1.14 var(--serif);
-  margin-bottom: 16px;
-  text-wrap: balance;
-}
-@media (min-width: 961px) {
-  .ng {
-    display: grid;
-    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-    gap: clamp(56px, 7vw, 110px);
-    align-items: start;
-  }
-  .ng aside {
-    position: sticky;
-    top: max(90px, calc(50vh - 190px));
-  }
-  .moon {
-    width: min(100%, 340px);
-  }
-  .q12 {
-    padding-block: 18vh;
-  }
-}
-@media (max-width: 960px) {
-  .ng aside {
-    position: sticky;
-    top: 52px;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 14px 0;
-    background: var(--bg);
-  }
-  .moon {
-    width: 64px;
-    margin: 0;
-  }
-  .moon i {
-    filter: blur(4px);
-  }
-  #ncap {
-    margin: 0;
-  }
-  .q12 {
-    margin-top: 40px;
-  }
-}
-.jan {
-  margin-top: var(--gap);
-  border-radius: clamp(36px, 5vw, 72px);
-  padding: clamp(36px, 6vw, 88px);
-  color: #0a0a0a;
-  --soft: #2b2008;
-  background: radial-gradient(120% 150% at 18% 0, #ffebc2 0, #ffd484 24%, #ffb62f 56%, #ffa01a 84%, #f18d0c 100%);
-  box-shadow:
-    inset 0 2px 1px #fff8,
-    inset -18px -26px 60px #c4620633;
-}
-.jan h2 {
-  max-width: 14ch;
-  margin-bottom: 26px;
-}
-.jan > p {
-  max-width: 36em;
-}
-.act {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 34px 0 26px;
-}
-.jan .note + .note {
-  margin-top: 10px;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 54px;
-  padding: 0 28px;
-  border-radius: 99px;
-  border: 2px solid #0a0a0a;
-  background: #0a0a0a;
-  color: #fff;
-  font:
-    600 17px 'Instrument Sans',
-    sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.3s var(--ease);
-}
-.btn:hover {
-  transform: translateY(-2px);
-}
-.btn.ghost {
-  background: none;
-  color: #0a0a0a;
-}
-.btn[hidden] {
-  display: none;
 }
 footer {
   padding-top: var(--gap);

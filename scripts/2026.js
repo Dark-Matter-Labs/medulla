@@ -9,9 +9,9 @@
   /* reveal: photos open, text rises */
   if (!calm) {
     $$(
-      'h2,h3,.sub,.read>p,.t,.dots li,.made li,.cols>div,.rline li,.cbf li,.apps li,.org>div,.wr>div,.ritual li,.jan,.month .mk,.new',
+      'h2,h3,.sub,.read>p,.t,.dots li,.made li,.cols>div,.rline li,.cbf li,.org>div,.wr>div,.month .mk,.new',
     ).forEach((e) => {
-      if (!e.closest('.jan') || e.matches('.jan')) e.classList.add('up');
+      e.classList.add('up');
     });
     const io = new IntersectionObserver(
       (es) => {
@@ -42,11 +42,8 @@
     riseI = $('.rise .sph'),
     bar = $('.progress'),
     chap = $('.chap'),
-    shade = $('.moon i'),
     orb = $('.orb'),
-    orbI = $('.orb i'),
-    qs = $$('.q12 li'),
-    ncap = $('#ncap');
+    orbI = $('.orb i');
   const darks = $$('.dark'),
     jl = $('.jl'),
     mos = $$('.month'),
@@ -93,7 +90,6 @@
         return r.top < 30 && r.bottom > 30;
       }),
     );
-    const nr = $('#nights .ng').getBoundingClientRect();
     if (!calm) {
       let r = grow.getBoundingClientRect();
       if (vis(r)) grow.style.transform = `scale(${mix(0.7, 1, smooth(clamp((vh - r.top) / (vh * 0.85))))})`;
@@ -118,17 +114,6 @@
     if (!calm) {
       const r = jl.getBoundingClientRect();
       if (vis(r)) drawLine(vh * 0.62 - r.top);
-    }
-    if (vis(nr)) {
-      let k = 0;
-      qs.forEach((l, i) => {
-        if (l.getBoundingClientRect().top < vh * 0.62) k = i;
-      });
-      const a = qs[k].getBoundingClientRect(),
-        f = clamp((vh * 0.62 - a.top) / Math.max(a.height + 90, 1)),
-        t = clamp((k + (calm ? 0 : f) + 0.6) / 12);
-      shade.style.translate = `${mix(12, 112, t)}% 0`;
-      ncap.textContent = 'Night ' + (k + 1) + ' of 12';
     }
   }
   /* journey: one line runs beside the months and draws a figure on its way to each next one */

@@ -669,8 +669,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .sidebar__tagline { display: none; }
   .sidebar__addr { display: none; }
   .sidebar__legal { display: none; }
-  /* keep Take part · Events · Get in touch · icons on one line */
-  .sidebar__links { column-gap: clamp(8px, 3.2vw, 16px); font-size: clamp(14px, 4.3vw, 16px); }
+  /* keep Take part · Events · 2026 · Get in touch · icons on one line */
+  .sidebar__links { column-gap: clamp(5px, 2vw, 16px); font-size: clamp(13px, 4vw, 16px); }
   .sidebar__social + .sidebar__social { margin-left: -6px; }
   .site-footer {
     display: block; padding: 28px var(--module) 40px;
